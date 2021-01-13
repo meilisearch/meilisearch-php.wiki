@@ -1,6 +1,6 @@
 ⚠️ This page is not up-to-date, please don't use it to develop your project with meilisearch-php.
 
-## `search()` method
+## Usage
 
 The search method returns a [`SearchResult` instance](https://github.com/meilisearch/meilisearch-php/blob/master/src/Search/SearchResult.php).
 
