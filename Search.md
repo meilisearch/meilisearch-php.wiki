@@ -21,10 +21,33 @@ Here are the different options you can pass in the `$options` parameter.
 - `raw` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return an array instead of a class instance.
 
 ```php
-$index->search('prince', [], [raw => true]);
+$index->search('prince', $options = [ raw => true ]);
 ```
 
-- `customizeHits`: the callback that will be applied to the `hits` array returned by MeiliSearch.
+- `removeZeroFacets` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return an array instead of a class instance.
+
+```php
+$index->search('prince', $options = [ removeZeroFacets => true ]);
+
+// With removeZeroFacets = false
+// "facet": {
+//   "genre": {
+//     "horror: 443,
+//     "thriller": 200,
+//     "comedy": 0
+//   }
+// }
+
+// With removeZeroFacets = true
+// "facet": {
+//   "genre": {
+//     "horror: 443,
+//     "thriller": 200,
+//   }
+// }
+```
+
+- `transformHits`: the callback that will be applied to the `hits` array returned by MeiliSearch.
 
 ```php
 $index->search('prince', [], [
@@ -33,6 +56,28 @@ $index->search('prince', [], [
         return $hit;
     },
 ]);
+```
+
+```php
+// Before PHP 7.4
+function titlesToUpperCase(array $hits) {
+    return array_map($hits, function (array $hit) {
+        $hit['title'] = strtoupper($hit['title']);
+        return $hit;
+    }
+}
+
+// PHP 7.4 and later
+function titlesToUpperCase(array $hits) {
+    return array_map($hits, function (array $hit) {
+        return [
+            ...$hit,
+            title: strtoupper($hit['title']
+        ]
+    }
+}
+
+$index->search('prince', $options = [ 'transformHits' => 'titlesToUpperCase' ])
 ```
 
 - `customizeFacetsDistribution` (_WIP_): the callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
