@@ -44,7 +44,7 @@ $index->search('prince', [], [
 ```php
 $response = $index->search('prince', [], [
     'transformHits' => function (array $hit) {
-        if ('AMERICAN SNIPER' === strtoupper($hit['title'])) {
+        if ('AMERICAN SNIPER' === $hit['title']) {
             return $hit;
         }
     },
