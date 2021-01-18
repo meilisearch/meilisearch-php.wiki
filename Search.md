@@ -1,6 +1,4 @@
-⚠️ This page is not up-to-date, please don't use it to develop your project with meilisearch-php.
-
-## Usage
+⚠️ This page is a WIP so is not up-to-date! Please don't use it to develop your project with meilisearch-php.
 
 The search method returns a [`SearchResult` instance](https://github.com/meilisearch/meilisearch-php/blob/master/src/Search/SearchResult.php).
 
@@ -12,9 +10,29 @@ public function search($query, array $searchParams = [], array $options = [])
 
 `$searchParams`: the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) handled by MeiliSearch.
 
-`$options`: options you can pass during the search. There are described in the next section.
+`$options`: options you can pass during the search. There are described in the [options section](#options).
 
-### Options
+💡 If you don't want the `search` method to return a class instance, use the `rawSearch` method or set `raw` to `true` in the `$options` parameter.
+
+## Search Parameters
+
+All the supported parameters are described in the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) section of the documentation.
+
+You will be able to filter, use facets, restrict the fields to retrieve...
+
+### Filters Examples
+
+With `filters`, both single and double quotes are supported.
+
+```php
+// Enclosing with double quotes
+$index->search('prince', ['filters' => "title = 'Le Petit Prince' OR author = 'J. R. R. Tolkien'"]);
+
+// Enclosing with single quotes
+$index->search('hobbit', ['filters' => 'title = "The Hitchhiker\'s Guide to the Galaxy" OR author = "J. R. R. Tolkien"']);
+```
+
+## Options
 
 Here are the different options you can pass in the `$options` parameter.
 
@@ -50,15 +68,6 @@ $index->search('prince', $options = [ removeZeroFacets => true ]);
 - `transformHits`: the callback that will be applied to the `hits` array returned by MeiliSearch.
 
 ```php
-$index->search('prince', [], [
-    'transformHits' => function (array $hit) {
-        $hit['title'] = strtoupper($hit['title']);
-        return $hit;
-    },
-]);
-```
-
-```php
 // Before PHP 7.4
 function titlesToUpperCase(array $hits) {
     return array_map($hits, function (array $hit) {
@@ -80,41 +89,19 @@ function titlesToUpperCase(array $hits) {
 $index->search('prince', $options = [ 'transformHits' => 'titlesToUpperCase' ])
 ```
 
-- `customizeFacetsDistribution` (_WIP_): the callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
+- `transformFacetsDistribution` (_WIP_): the callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
 
-### Examples
+### More Examples
 
 - To remove some specifics hits in the results:
 
 ```php
-$response = $index->search('prince', [], [
-    'transformHits' => function (array $hit) {
-        if ('AMERICAN SNIPER' === $hit['title']) {
-            return $hit;
-        }
-    },
-]);
-```
+function removeLePetitPrince(array $hits) {
+    return array_filter(
+        $hits,
+        function (array $hit) { 'Le Petit Prince' !== $hit['title'] }
+    )
+}
 
-- To make the title in upercase:
-
-```php
-$index->search('prince', [], [
-    'transformHits' => function (array $hit) {
-        $hit['title'] = strtoupper($hit['title']);
-        return $hit;
-    },
-]);
-```
-
-## Filters
-
-With `filters`, both single and double quotes are supported.
-
-```php
-// Enclosing with double quotes
-$index->search('prince', ['filters' => "title = 'Le Petit Prince' OR author = 'J. R. R. Tolkien'"]);
-
-// Enclosing with single quotes
-$index->search('hobbit', ['filters' => 'title = "The Hitchhiker\'s Guide to the Galaxy" OR author = "J. R. R. Tolkien"']);
+$response = $index->search('prince', $options = [ 'transformHits' => 'removeLePetitPrince' ]);
 ```
