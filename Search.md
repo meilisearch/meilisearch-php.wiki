@@ -12,7 +12,7 @@ public function search($query, array $searchParams = [], array $options = [])
 
 `$options`: options you can pass during the search. There are described in the [options section](#options).
 
-💡 If you don't want the `search` method to return a class instance, use the `rawSearch()` method or set `raw` to `true` in the `$options` parameter.
+💡 If you don't want the `search` method to return a class instance, use the `rawSearch()` method or set `raw` to `true` in the `$options` parameter. No instance class will be created during the process which might improve the performances in some situations.
 
 ## Search Parameters
 
@@ -35,12 +35,6 @@ $index->search('hobbit', $searchParams = ['filters' => 'title = "The Hitchhiker\
 ## Options
 
 Here are the different options you can pass in the `$options` parameter.
-
-- `raw` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return an array instead of a class instance.
-
-```php
-$index->search('prince', $searchParams = [], $options = [raw => true]);
-```
 
 - `removeZeroFacets` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return an array instead of a class instance.
 
@@ -91,6 +85,19 @@ $index->search('prince', $searchParams = [], $options = ['transformHits' => 'tit
 
 - `transformFacetsDistribution` (_WIP_): the callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
 
+- `raw` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return the raw information returned by MeiliSearch server in an `Array`. No class instance will be created.
+
+```php
+$index->search('prince', $searchParams = [], $options = [raw => true]);
+```
+
+⚠️ Because no class instance is created if you use this option, it means the other options passed as parameter will not be applied.<br>
+If you only want to get an `Array` with your transformed `hits` and `facetsDistribution`, please use `toArray` instead:
+
+```php
+$index->search('prince', $searchParams = [], $options = [removeZeroFacets => true])->toArray;`
+```
+
 ### More Examples
 
 - To remove some specifics hits in the results:
@@ -101,7 +108,7 @@ $removeLePetitPrince = function (array $hits) {
         $hits,
         function (array $hit) { 'Le Petit Prince' !== $hit['title']; }
     );
-}
+};
 
 $response = $index->search('prince', $searchParams = [], $options = ['transformHits' => $removeLePetitPrince]);
 ```
