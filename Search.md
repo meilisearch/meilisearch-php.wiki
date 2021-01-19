@@ -95,7 +95,7 @@ $index->search('prince', $searchParams = [], $options = [raw => true]);
 If you only want to get an `Array` with your transformed `hits` and `facetsDistribution`, please use `toArray` instead:
 
 ```php
-$index->search('prince', $searchParams = [], $options = [removeZeroFacets => true])->toArray;`
+$index->search('prince', $searchParams = [], $options = [removeZeroFacets => true])->toArray();
 ```
 
 ### More Examples
