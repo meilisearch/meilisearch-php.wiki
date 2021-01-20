@@ -69,9 +69,28 @@ $index->search(
 // }
 ```
 
-### `transformFacetsDistribution` (WIP) 
+### `transformFacetsDistribution`
 
 The callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
+
+```php
+$facetsToUpperFunc = function (array $facets) {
+    $changeOneFacet = function (array $facet) {
+        $result = [];
+        foreach ($facet as $k => $v) {
+            $result[strtoupper($k)] = $v;
+        }
+        return $result;
+    };
+    return array_map($changeOneFacet, $facets);
+};
+
+$response = $this->index->search(
+    'prince',
+    ['facetsDistribution' => ['genre']],
+    ['transformFacetsDistribution' => $facetsToUpperFunc]
+);
+```
 
 ### `transformHits`
 
@@ -121,6 +140,24 @@ $index->search(
 ```
 
 ### More Option Examples
+
+- Oder your `facetsDistribution` by alphanumerical order:
+
+```php
+$facetsToUpperFunc = function (array $facets) {
+    $sortOneFacet = function (array $facet) {
+        ksort($facet);
+        return $facet;
+    };
+    return array_map($sortOneFacet, $facets);
+};
+
+$response = $this->index->search(
+    'prince,
+    ['facetsDistribution' => ['genre']],
+    ['transformFacetsDistribution' => $facetsToUpperFunc]
+);
+```
 
 - To remove some specifics hits in the results:
 
