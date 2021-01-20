@@ -36,13 +36,23 @@ $index->search('hobbit', $searchParams = ['filters' => 'title = "The Hitchhiker\
 
 Here are the different options you can pass in the `$options` parameter.
 
-- `removeZeroFacets` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return an array instead of a class instance.
+### `removeZeroFacets` 
+
+Default: `false`
+
+Remove the `facetsDistribution` values that are equal to zero returned by MeiliSearch.
+
+_More about the [Faceted Search](https://docs.meilisearch.com/guides/advanced_guides/faceted_search.html)._
 
 ```php
-$index->search('prince', $searchParams = [], $options = [removeZeroFacets => true]);
+$index->search(
+    'prince',
+    $searchParams = ['facetsDistribution' => ['genre']],
+    $options = [removeZeroFacets => true]
+);
 
 // With removeZeroFacets = false
-// "facet": {
+// "facetsDistribution": {
 //   "genre": {
 //     "horror: 443,
 //     "thriller": 200,
@@ -51,7 +61,7 @@ $index->search('prince', $searchParams = [], $options = [removeZeroFacets => tru
 // }
 
 // With removeZeroFacets = true
-// "facet": {
+// "facetsDistribution": {
 //   "genre": {
 //     "horror: 443,
 //     "thriller": 200,
@@ -59,7 +69,13 @@ $index->search('prince', $searchParams = [], $options = [removeZeroFacets => tru
 // }
 ```
 
-- `transformHits`: the callback that will be applied to the `hits` array returned by MeiliSearch.
+### `transformFacetsDistribution` (WIP) 
+
+The callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
+
+### `transformHits`
+
+The callback that will be applied to the `hits` array returned by MeiliSearch.
 
 ```php
 // Before PHP 7.4
@@ -83,9 +99,11 @@ function titlesToUpperCase(array $hits) {
 $index->search('prince', $searchParams = [], $options = ['transformHits' => 'titlesToUpperCase'])
 ```
 
-- `transformFacetsDistribution` (_WIP_): the callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
+### `raw`
 
-- `raw` (default: `false`): to get the raw results returned by MeiliSearch. The `search()` will return the raw information returned by MeiliSearch server in an `Array`. No class instance will be created.
+Default: `false`
+
+The `search()` will return the raw information returned by the MeiliSearch server in an `Array`. No class instance will be created.
 
 ```php
 $index->search('prince', $searchParams = [], $options = [raw => true]);
@@ -95,7 +113,11 @@ $index->search('prince', $searchParams = [], $options = [raw => true]);
 If you only want to get an `Array` with your transformed `hits` and `facetsDistribution`, please use `toArray` instead:
 
 ```php
-$index->search('prince', $searchParams = [], $options = [removeZeroFacets => true])->toArray();
+$index->search(
+    'prince',
+    $searchParams = ['facetsDistribution' => ['genre']],
+    $options = [removeZeroFacets => true]
+)->toArray();
 ```
 
 ### More Examples
