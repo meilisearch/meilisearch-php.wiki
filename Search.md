@@ -16,6 +16,8 @@ public function search($query, array $searchParams = [], array $options = [])
 
 💡 If you don't want the `search` method to return a class instance, use the `rawSearch()` method or set `raw` to `true` in the `$options` parameter. No instance class will be created during the process which might improve the performances in some situations.
 
+👍 All the accessible methods from this instance are described in [this section](#accessible-methods-from-the-searchresult-instance).
+
 ## Search Parameters
 
 All the supported parameters are described in the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) section of the documentation.
