@@ -1,5 +1,7 @@
 ⚠️ This page is a WIP so is not up-to-date! Please don't use it to develop your project with meilisearch-php.
 
+## Usage
+
 The search method returns a [`SearchResult` instance](https://github.com/meilisearch/meilisearch-php/blob/master/src/Search/SearchResult.php).
 
 ```php
