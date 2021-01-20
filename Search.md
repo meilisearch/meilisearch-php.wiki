@@ -120,7 +120,7 @@ $index->search(
 )->toArray();
 ```
 
-### More Examples
+### More Option Examples
 
 - To remove some specifics hits in the results:
 
