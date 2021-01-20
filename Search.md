@@ -171,3 +171,47 @@ $removeLePetitPrince = function (array $hits) {
 
 $response = $index->search('prince', $searchParams = [], $options = ['transformHits' => $removeLePetitPrince]);
 ```
+
+## Accessible methods from the `SearchResult` instance
+
+- All the getter to get the MeiliSearch fields returned by MeiliSearch
+
+```php
+$searchResult = $index->search('prince', ['facetsDistribution' => ['genre']]);
+$searchResult->getHits();
+$searchResult->getFacetsDistribution();
+$searchResult->getOffset();
+```
+
+- `getHitsCount()` or `count()`: the length of the `hits` field.
+
+```php
+$searchResult->getHitsCount();
+$searchResult->count();
+```
+
+- `getRaw()`: the raw response returned by MeiliSearch before applying any change.
+
+```php
+$searchResult->getRaw();
+```
+
+- `toJson()`: convert to JSON.
+
+```php
+$searchResult->toJson();
+```
+
+- `toArray()`: return the information of the class instance as an `Array`.
+
+```php
+$searchResult->toArray();
+```
+
+- The `$options` can also be used as method: `removeZeroFacets()`, `transformFacetsDistribution()`, and `transformHits()`.
+
+```php
+$this->searchResult->removeZeroFacets()
+$this->searchResult->transformFacetsDistribution($callable)
+$this->searchResult->transformHits($callable)
+```
