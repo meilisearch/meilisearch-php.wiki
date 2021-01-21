@@ -2,17 +2,22 @@
 
 ## Usage
 
-The search method returns a [`SearchResult` instance](https://github.com/meilisearch/meilisearch-php/blob/master/src/Search/SearchResult.php).
+`search()` is a method of the `Index` class.
 
 ```php
 public function search($query, array $searchParams = [], array $options = [])
 ```
 
+#### Parameters:
+
 `$query`: the query words.
 
-`$searchParams`: the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) handled by MeiliSearch.
+`$searchParams` (optional): the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) handled by MeiliSearch.
 
-`$options`: options you can pass during the search. There are described in the [options section](#options).
+`$options` (optional): options you can pass during the search. There are described in the [options section](#options).
+
+#### Return:
+The `search()` method returns a [`SearchResult` instance](https://github.com/meilisearch/meilisearch-php/blob/master/src/Search/SearchResult.php).
 
 💡 If you don't want the `search` method to return a class instance, use the `rawSearch()` method or set `raw` to `true` in the `$options` parameter. No instance class will be created during the process which might improve the performances in some situations.
 
@@ -182,40 +187,40 @@ $response = $index->search('prince', $searchParams = [], $options = ['transformH
 
 ```php
 $searchResult = $index->search('prince', ['facetsDistribution' => ['genre']]);
-$searchResult->getHits();
-$searchResult->getFacetsDistribution();
-$searchResult->getOffset();
+$hits = $searchResult->getHits();
+$facetsDistribution = $searchResult->getFacetsDistribution();
+$offset = $searchResult->getOffset();
 ```
 
 - `getHitsCount()` or `count()`: the length of the `hits` field.
 
 ```php
-$searchResult->getHitsCount();
-$searchResult->count();
+$hitsCount = $searchResult->getHitsCount();
+$hitsCount = $searchResult->count();
 ```
 
 - `getRaw()`: the raw response returned by MeiliSearch before applying any change.
 
 ```php
-$searchResult->getRaw();
+$response = $searchResult->getRaw();
 ```
 
 - `toJson()`: convert to JSON.
 
 ```php
-$searchResult->toJson();
+$jsonResponse $searchResult->toJson();
 ```
 
 - `toArray()`: return the information of the class instance as an `Array`.
 
 ```php
-$searchResult->toArray();
+$searchResultArray = $searchResult->toArray();
 ```
 
 - The `$options` can also be used as method: `removeZeroFacets()`, `transformFacetsDistribution()`, and `transformHits()`.
 
 ```php
-$this->searchResult->removeZeroFacets()
-$this->searchResult->transformFacetsDistribution($callable)
-$this->searchResult->transformHits($callable)
+$searchResult->removeZeroFacets();
+$searchResult->transformFacetsDistribution($callable);
+$searchResult->transformHits($callable);
 ```
