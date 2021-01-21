@@ -1,6 +1,6 @@
 ## Usage
 
-`search()` is a method of the `Index` class.
+`search()` is a method of the `Indexes` class.
 
 ```php
 public function search($query, array $searchParams = [], array $options = [])
