@@ -1,1 +1,7 @@
-Welcome to the meilisearch-php wiki!
+Learn more about this package!
+
+- [Search](https://github.com/meilisearch/meilisearch-php/wiki/Search)
+  - [Usage](https://github.com/meilisearch/meilisearch-php/wiki/Search#usage)
+  - [Search Parameters](https://github.com/meilisearch/meilisearch-php/wiki/Search#search-parameters)
+  - [Options](https://github.com/meilisearch/meilisearch-php/wiki/Search#options)
+  - [Accessible methods from the SearchResult instance](https://github.com/meilisearch/meilisearch-php/wiki/Search#accessible-methods-from-the-searchresult-instance)
