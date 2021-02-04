@@ -10,7 +10,7 @@ public function search($query, array $searchParams = [], array $options = [])
 
 `$query`: the query words.
 
-`$searchParams` (optional): the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) handled by MeiliSearch.
+`$searchParams` (optional): the [search parameters](https://docs.meilisearch.com/reference/features/search_parameters.html) handled by MeiliSearch.
 
 `$options` (optional): options you can pass during the search. There are described in the [options section](#options).
 
@@ -23,7 +23,7 @@ The `search()` method returns a [`SearchResult` instance](https://github.com/mei
 
 ## Search Parameters
 
-All the supported parameters are described in the [search parameters](https://docs.meilisearch.com/guides/advanced_guides/search_parameters.html) section of the documentation.
+All the supported parameters are described in the [search parameters](https://docs.meilisearch.com/reference/features/search_parameters.html) section of the documentation.
 
 You will be able to filter, use facets, restrict the fields to retrieve...
 
@@ -49,7 +49,7 @@ Default: `false`
 
 Remove the `facetsDistribution` values that are equal to zero returned by MeiliSearch.
 
-_More about the [Faceted Search](https://docs.meilisearch.com/guides/advanced_guides/faceted_search.html)._
+_More about the [Faceted Search](https://docs.meilisearch.com/reference/features/faceted_search.html)._
 
 ```php
 $index->search(
