@@ -10,7 +10,7 @@ public function search($query, array $searchParams = [], array $options = [])
 
 `$query`: the query words.
 
-`$searchParams` (optional): the [search parameters](https://docs.meilisearch.com/reference/features/search_parameters.html) handled by MeiliSearch.
+`$searchParams` (optional): the [search parameters](https://docs.meilisearch.com/reference/features/search_parameters.html) handled by Meilisearch.
 
 `$options` (optional): options you can pass during the search. There are described in the [options section](#options).
 
@@ -47,7 +47,7 @@ Here are the different options you can pass in the `$options` parameter.
 
 Default: `false`
 
-Remove the `facetsDistribution` values that are equal to zero returned by MeiliSearch.
+Remove the `facetsDistribution` values that are equal to zero returned by Meilisearch.
 
 _More about the [Faceted Search](https://docs.meilisearch.com/reference/features/faceted_search.html)._
 
@@ -78,7 +78,7 @@ $index->search(
 
 ### `transformFacetsDistribution`
 
-The callback that will be applied to the `facetsDistribution` array returned by MeiliSearch.
+The callback that will be applied to the `facetsDistribution` array returned by Meilisearch.
 
 ```php
 $facetsToUpperFunc = function (array $facets) {
@@ -101,7 +101,7 @@ $response = $this->index->search(
 
 ### `transformHits`
 
-The callback that will be applied to the `hits` array returned by MeiliSearch.
+The callback that will be applied to the `hits` array returned by Meilisearch.
 
 ```php
 // Before PHP 7.4
@@ -129,13 +129,13 @@ $index->search('prince', $searchParams = [], $options = ['transformHits' => 'tit
 
 Default: `false`
 
-The `search()` will return the raw information returned by the MeiliSearch server in an `Array`. No class instance will be created.
+The `search()` will return the raw information returned by the Meilisearch server in an `Array`. No class instance will be created.
 
 ```php
 $index->search('prince', $searchParams = [], $options = [raw => true]);
 ```
 
-⚠️ Because no class instance is created if you use this option, it means the other options passed as parameter will not be applied.<br>
+⚠️ Because no class instance is created if you use this option, it means the other options passed as parameters will not be applied.<br>
 If you only want to get an `Array` with your transformed `hits` and `facetsDistribution`, please use `toArray` instead:
 
 ```php
@@ -181,7 +181,7 @@ $response = $index->search('prince', $searchParams = [], $options = ['transformH
 
 ## Accessible methods from the `SearchResult` instance
 
-- All the getter to get the MeiliSearch fields returned by MeiliSearch
+- All the getter to get the Meilisearch fields returned by Meilisearch
 
 ```php
 $searchResult = $index->search('prince', ['facetsDistribution' => ['genre']]);
@@ -197,7 +197,7 @@ $hitsCount = $searchResult->getHitsCount();
 $hitsCount = $searchResult->count();
 ```
 
-- `getRaw()`: the raw response returned by MeiliSearch before applying any change.
+- `getRaw()`: the raw response returned by Meilisearch before applying any change.
 
 ```php
 $response = $searchResult->getRaw();
